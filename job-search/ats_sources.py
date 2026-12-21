@@ -13,7 +13,7 @@ def greenhouse_jobs(board_token: str) -> list[dict]:
     data=_get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board_token,safe='')}/jobs")
     return [{"source":"greenhouse","title":x.get("title"),"company":None,
              "location":(x.get("location") or {}).get("name"),"url":x.get("absolute_url"),
-             "posted_at":None,"discovery_status":"found_unverified"} for x in data.get("jobs",[])]
+             "posted_at":None,"discovery_status":"found_unverified"} for x in data.get("jobs",[]) if x.get("isListed",True)]
 
 def lever_jobs(site: str) -> list[dict]:
     data=_get_json(f"https://api.lever.co/v0/postings/{quote(site,safe='')}?mode=json")

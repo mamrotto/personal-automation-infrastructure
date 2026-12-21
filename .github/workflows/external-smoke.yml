@@ -74,7 +74,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng poppler-utils
       - name: Install PDF and OCR dependencies
-        run: python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1" "pdf2image>=1.17,<2"
+        run: python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1" "pdf2image>=1.17,<2" "pdf2image>=1.17,<2"
       - name: Download and OCR the public Mahmoud ElFar offers magazine
         run: |
           python catalog-monitoring/run_catalog.py \
