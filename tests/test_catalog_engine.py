@@ -10,3 +10,4 @@ def test_brand_matching_case_insensitive():
     assert m.match_brands("MOTION air freshener and Kamill cream",["Motion","Kamill"])==["Motion","Kamill"]
 def test_brand_matching_no_substring_false_positive():
     assert m.match_brands("emotion lotion",["Motion"])==[]
+\ndef test_arabic_brand_aliases_map_to_canonical_name():\n    assert m.match_brands("كير اند مور كريم جليسوليد", {"Care & More":["كير اند مور"], "Glysolid":["جليسوليد"]}) == ["Care & More", "Glysolid"]\n
