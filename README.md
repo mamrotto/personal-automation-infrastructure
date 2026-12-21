@@ -60,3 +60,21 @@
 
 ## حالة المشروع
 هذا هو الهيكل الأساسي. تُضاف الوحدات تدريجياً بعد التحقق والاختبار؛ وجود مجلد لا يعني أن نظاماً إنتاجياً أو مهمة مجدولة قد تم إعدادها.
+
+
+## مكتبة الأدوات والقوالب
+- [سجل الأدوات والتراخيص والتكاليف](docs/TOOL_CATALOG.md)
+- [حدود التشغيل وترشيد الموارد](docs/OPERATING_LIMITS.md)
+- [قالب توليد Journal Price](templates/journal-price/README.md)
+- [أداة جرد صفحات PDF](catalog-monitoring/pdf_audit.py)
+- [فحص صفحة عامة آمن باستخدام Playwright](automation/browser/safe_page_check.py)
+
+### أمثلة تشغيل
+```bash
+python -m pip install -e ".[test,excel,pdf,browser]"
+python -m pytest -q
+python excel-data/journal_price.py templates/journal-price/items.example.csv output/journal-price.xlsx --lists "LIST-A,LIST-B" --from-date 2026-12-01 --to-date 2026-12-31
+python catalog-monitoring/pdf_audit.py input/catalog.pdf --output output/catalog-audit.json
+python automation/browser/safe_page_check.py https://example.com
+```
+راجع سجل الأدوات قبل تثبيت أي اعتماد؛ PyMuPDF اختياري ومشروط بمراجعة AGPL-3.0 أو الترخيص التجاري، وليس ضمن مجموعة PDF الافتراضية.
