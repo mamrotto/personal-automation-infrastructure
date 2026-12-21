@@ -196,5 +196,32 @@
     "ats_entry_url": "",
     "source": "Official Raya FMCG careers page",
     "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "ELARABY Group",
+    "sector": "Manufacturing / Consumer electronics / Retail",
+    "careers_url": "https://careers.elarabygroup.com/",
+    "ats_platform": "SAP SuccessFactors",
+    "ats_entry_url": "https://career5.successfactors.eu/careers?company=elarabycomP",
+    "source": "Official careers site and company-linked SuccessFactors candidate portal",
+    "confidence": "ATS endpoint independently identified; live test pending"
+  },
+  {
+    "company": "B.TECH",
+    "sector": "Retail / Consumer electronics / Consumer finance",
+    "careers_url": "https://apply.workable.com/b-tech/",
+    "ats_platform": "Workable",
+    "ats_entry_url": "https://apply.workable.com/b-tech/",
+    "source": "Company Workable board linked from its official company profile",
+    "confidence": "ATS endpoint identified; live test pending"
+  },
+  {
+    "company": "Ezz Elarab Automotive",
+    "sector": "Automotive retail / distribution / aftersales",
+    "careers_url": "https://ezz-elarab.com/careers/",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Ezz Elarab careers page",
+    "confidence": "careers-page verified; ATS pending"
   }
 ]
