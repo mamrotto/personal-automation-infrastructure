@@ -5,7 +5,7 @@ from pathlib import Path
 from ats_sources import greenhouse_jobs,lever_jobs,ashby_jobs
 from browser_engine import verify_job_page
 
-boards={"greenhouse":"stripe","lever":"palantir","ashby":"ramp"}
+boards={"greenhouse":"stripe","lever":"leverdemo","ashby":"ramp"}
 report={"boards":{},"posting_page_checks":[]}
 for provider,slug in boards.items():
     try:
