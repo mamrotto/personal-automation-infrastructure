@@ -18,6 +18,7 @@ def test_full_cross_join_and_source_prices():
     ]
     rows = build_rows(items, ["LIST-1", "LIST-2", "LIST-3"], "2026-12-01", "2026-12-31")
     assert len(rows) == 6
+    assert rows[0]["relation"] == "Price (sales)"
     assert [(r["AccountRelation"], r["ItemRelation"], str(r["Amount"])) for r in rows] == [
         ("LIST-1", "A100", "12.50"), ("LIST-1", "A200", "7"),
         ("LIST-2", "A100", "12.50"), ("LIST-2", "A200", "7"),
