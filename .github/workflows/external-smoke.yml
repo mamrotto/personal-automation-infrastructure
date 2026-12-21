@@ -1,0 +1,39 @@
+name: External integration smoke checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  public-sites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install browser smoke dependency
+        run: python -m pip install "playwright>=1.50,<2"
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Check configured public sites independently
+        working-directory: automation/browser
+        run: python smoke_targets.py smoke_targets.json ../../external-smoke-results.json
+      - name: Upload site check evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: external-smoke-evidence
+          path: external-smoke-results.json
+          if-no-files-found: warn
