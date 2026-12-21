@@ -32,7 +32,7 @@ async def check_url(browser,url,timeout_ms):
  page=await browser.new_page()
  try:
   response=await page.goto(url,wait_until="domcontentloaded",timeout=timeout_ms)
-  await page.wait_for_timeout(500)
+  await page.wait_for_timeout(250)
   final=page.url
   links=await page.locator("a[href]").evaluate_all("(els)=>els.map(a=>a.href)")
   frames=[f.url for f in page.frames if f.url and f.url!="about:blank"]
@@ -54,16 +54,16 @@ async def check_url(browser,url,timeout_ms):
 
 async def main():
  config=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
- semaphore=asyncio.Semaphore(5)
+ semaphore=asyncio.Semaphore(8)
  async with __import__("playwright.async_api",fromlist=["async_playwright"]).async_playwright() as p:
   browser=await p.chromium.launch(headless=True)
   async def test_company(company):
    async with semaphore:
-    careers=await check_url(browser,company["careers_url"],12000)
+    careers=await check_url(browser,company["careers_url"],8000)
     ats_url=company.get("ats_entry_url","")
     discovered=careers.get("ats_links_detected",[])
     if not ats_url and discovered: ats_url=discovered[0]
-    ats=await check_url(browser,ats_url,12000) if ats_url else None
+    ats=await check_url(browser,ats_url,8000) if ats_url else None
     observed=detect(ats_url) if ats_url else "Unknown"
     if observed=="Unknown": observed=careers.get("detected_platform","Unknown")
     expected=company.get("ats_platform","Unknown")
