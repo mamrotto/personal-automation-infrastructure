@@ -41,10 +41,12 @@ async def check_url(browser,url,timeout_ms):
   discovered=[]
   for candidate in links+frames+embedded:
    if detect(candidate)!="Unknown" and candidate not in discovered: discovered.append(candidate)
-  return {"url":url,"final_url":final,"http_status":response.status if response else None,
+  http_status=response.status if response else None
+  result="inaccessible" if http_status in (401,403,429) else ("reachable" if http_status and http_status<400 else "http_error")
+  return {"url":url,"final_url":final,"http_status":http_status,
    "page_title":await page.title(),"detected_platform":detect(final),
    "ats_links_detected":discovered[:30],
-   "result":"reachable" if response and response.status<400 else "http_error"}
+   "result":result}
  except Exception as exc:
   message=str(exc)
   status="inaccessible" if ("403" in message or "429" in message or "captcha" in message.lower() or "timeout" in message.lower()) else "unreachable"

@@ -39,19 +39,19 @@
     "company": "Elsewedy Electric",
     "sector": "Manufacturing / Energy / Engineering",
     "careers_url": "https://careers.elsewedyelectric.com/",
-    "ats_platform": "Taleo (stated by official careers page)",
+    "ats_platform": "Taleo",
     "ats_entry_url": "https://aa010.taleo.net/careersection/swd_external/jobsearch.ftl?lang=en&portal=8116760768",
     "source": "Official careers page Apply now link opens company-specific Taleo Job Search",
-    "confidence": "Taleo endpoint confirmed from official careers page"
+    "confidence": "company-specific Taleo link confirmed from official careers page"
   },
   {
     "company": "Juhayna",
     "sector": "FMCG / Food manufacturing",
     "careers_url": "https://www.juhayna.com/careers/",
-    "ats_platform": "SAP SuccessFactors",
-    "ats_entry_url": "https://jobs.juhayna.com/",
+    "ats_platform": "SAP-hosted career site (product unconfirmed)",
+    "ats_entry_url": "https://jobs.juhayna.com/content/JOBS/?locale=en_GB",
     "source": "Official careers page links to jobs.juhayna.com; page discloses SAP as service provider and SuccessFactors CDN",
-    "confidence": "SAP SuccessFactors evidence confirmed; live test pending"
+    "confidence": "Official job site; SAP service-provider cookies disclosed; product name not confirmed"
   },
   {
     "company": "Orange Egypt",
@@ -65,10 +65,10 @@
   {
     "company": "Vodafone Egypt / VOIS",
     "sector": "Telecommunications / Business services",
-    "careers_url": "https://careers.vodafone.com/egypt/",
+    "careers_url": "https://jobs.vodafone.com/careers?location=Egypt&query=VOIS",
     "ats_platform": "Unknown",
     "ats_entry_url": "",
-    "source": "Official Vodafone Egypt careers page; job search also on jobs.vodafone.com",
+    "source": "Official Vodafone Jobs portal with Egypt filter",
     "confidence": "careers-page verified; ATS pending"
   },
   {
@@ -78,7 +78,7 @@
     "ats_platform": "Workday",
     "ats_entry_url": "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals",
     "source": "Official Unilever careers page links to its Workday Talent Community",
-    "confidence": "ATS endpoint confirmed from official careers page"
+    "confidence": "Workday link confirmed from official Egypt careers page"
   },
   {
     "company": "PepsiCo Egypt",
@@ -93,10 +93,10 @@
     "company": "CIB Egypt",
     "sector": "Banking",
     "careers_url": "https://www.cibeg.com/en/careers",
-    "ats_platform": "Unknown",
-    "ats_entry_url": "",
+    "ats_platform": "Taleo",
+    "ats_entry_url": "https://cibeg.taleo.net/careersection/cib_ex/jobsearch.ftl?lang=en",
     "source": "Official CIB careers page",
-    "confidence": "careers-page verified; ATS pending"
+    "confidence": "Taleo link discovered on official CIB careers page; vendor test pending"
   },
   {
     "company": "QNB ALAHLI",
