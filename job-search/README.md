@@ -1,16 +1,26 @@
 # Job Search Engine
 
-محرك بحث/تحقق قابل للتوسعة. يستقبل روابط نتائج أو إعلانات مرشحة من مصادر مصرح بها، ثم يفحص كل رابط إعلان مباشرةً ويُخرج أدلة HTTP/صفحة وبيانات وصفية. لا يدّعي اكتمال البحث الشامل ولا يحوّل نتيجة بحث إلى إعلان نشط تلقائياً.
+يتكون من ثلاثة أجزاء: اكتشاف وظائف من لوحات ATS العامة، والتحقق من روابط الإعلانات مباشرة، واختبار صفحة الإعلان باستخدام Playwright.
 
-## التشغيل
+## اكتشاف ATS
+يدعم حالياً واجهات اللوحات العامة:
+- Greenhouse Boards API
+- Lever Postings API
+- Ashby Job Board API
+
+انسخ `ats_boards.example.json` إلى `ats_boards.json` واستبدل القيم بمعرّفات لوحات الشركات المستهدفة. شغّل:
+```bash
+python job-search/discover_ats.py --config job-search/ats_boards.json --output output/ats-discovered.json
+```
+الاكتشاف لا يثبت أن الإعلان ما زال مفتوحاً؛ كل رابط ينتقل إلى حالة `found_unverified`.
+
+## التحقق من الإعلان
 ```bash
 python -m pip install -e ".[browser]"
-python job-search/verify_jobs.py --input job-search/targets.example.json --output output/jobs-http.json
 python -m playwright install chromium
-python job-search/verify_jobs_browser.py --input job-search/targets.example.json --output output/jobs-browser.json
+python job-search/verify_jobs_browser.py --input output/ats-discovered.json --output output/verified-jobs.json
 ```
+التحقق يقرأ الصفحة المباشرة، نص الإغلاق، زر التقديم وبيانات JobPosting المنظمة (مثل validThrough). لا يسجل الدخول أو يرسل طلبات توظيف أو يتجاوز CAPTCHA. الحالات: `active_evidence`, `not_active_evidence`, `inconclusive`, `unreachable`.
 
-كل سجل إدخال يحتوي `source`, `url` وحقولاً اختيارية مثل `title`, `company`, `location`, `role`. الفحص read-only ولا يسجل الدخول أو يرسل نماذج. الحالات: `active_evidence`, `not_active_evidence`, `inconclusive`, `unreachable`. صفحة نتائج البحث ليست دليلاً على أن الإعلان ما زال مفتوحاً؛ افحص صفحة الإعلان/ATS المباشرة. المحرك يقرأ نص الصفحة وبيانات JobPosting المنظمة إن وجدت. قد تحتاج بعض المواقع إلى جلسة مصرح بها أو تتعذر بسبب الحماية؛ تسجل حينها inconclusive/unreachable ولا يتم تجاوز الحماية.
-
-## التغطية
-أضف رابط صفحة الوظائف/ATS المباشر لكل شركة في ملف الإدخال. منصات LinkedIn وWuzzuf وGlassdoor وNaukriGulf وGoogle Jobs وGreenhouse وLever وWorkday وOracle مدرجة كصفحات عامة لاختبارات الاستجابة فقط؛ لا تمثل هذه الاختبارات فحص كل إعلان أو كل حساب ATS خاص بشركة.
+## حدود التغطية
+أضف معرّفات لوحات الشركات الحقيقية. Greenhouse/Lever/Ashby مدعومة كواجهات عامة؛ Workday وOracle وغيرها تحتاج روابط ATS خاصة بكل شركة، ولا يمكن الادعاء باختبارها من الصفحة الرئيسية للمنتج. LinkedIn وWuzzuf وGlassdoor وNaukriGulf وGoogle Jobs تُفحص صفحاتها العامة في smoke workflow فقط، وليس كل نتائجها أو كل الإعلانات.
