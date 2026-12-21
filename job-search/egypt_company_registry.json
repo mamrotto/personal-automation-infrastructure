@@ -142,5 +142,59 @@
     "ats_entry_url": "",
     "source": "Official GSK Egypt page directs candidates to careers search",
     "confidence": "country page verified; ATS pending"
+  },
+  {
+    "company": "Ezz Steel",
+    "sector": "Steel manufacturing",
+    "careers_url": "https://www.ezzsteel.com/about-ezz-steel/ezz-steel-people/careers-with-ezz-steel",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Ezz Steel careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Sakr Group",
+    "sector": "Food & beverage manufacturing / export",
+    "careers_url": "https://sakrgroup.net/careers/",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Sakr Group careers page; 7 factories and exports to 70+ countries stated on site",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Tank Group",
+    "sector": "Home appliances / plastics manufacturing / distribution",
+    "careers_url": "https://www.tankgroup.com/careers",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Tank Group careers page; includes Finance and Credit Supervisor roles",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Mansour Manufacturing & Distribution Group",
+    "sector": "FMCG / manufacturing / distribution / retail / logistics",
+    "careers_url": "https://mmd.mansourgroup.com/careers/",
+    "ats_platform": "Email application / unknown ATS",
+    "ats_entry_url": "",
+    "source": "Official group careers page; CV email application",
+    "confidence": "careers-page verified; no public ATS identified"
+  },
+  {
+    "company": "Elarabi Pharma Group",
+    "sector": "Pharmaceuticals / distribution / logistics / medical devices",
+    "careers_url": "https://elarabipharma.com/career/",
+    "ats_platform": "Email application / unknown ATS",
+    "ats_entry_url": "",
+    "source": "Official careers page states no vacancies are posted and requests CV by email",
+    "confidence": "careers-page verified; no public ATS identified"
+  },
+  {
+    "company": "Raya FMCG",
+    "sector": "FMCG distribution / retail",
+    "careers_url": "https://rayafmcg.com/careers",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Raya FMCG careers page",
+    "confidence": "careers-page verified; ATS pending"
   }
 ]

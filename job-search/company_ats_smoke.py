@@ -60,11 +60,11 @@ def main():
                  "checked_at":datetime.now(timezone.utc).isoformat()}
             discovered=row["careers_page"].get("ats_links_detected",[])
             if row["careers_page"].get("detected_platform")!="Unknown":
-                row["observed_ats"]=row["careers_page"]["detected_platform"]
+                row["observed_ats"]=row["careers_page"].get("detected_platform","Unknown")
             elif discovered:
                 row["observed_ats"]=detect(discovered[0])
             elif row["ats_entry"]:
-                row["observed_ats"]=row["ats_entry"]["detected_platform"]
+                row["observed_ats"]=row["ats_entry"].get("detected_platform","Unknown")
             else: row["observed_ats"]="Unknown"
             row["ats_match"]="confirmed" if row["observed_ats"]==row["expected_ats"] and row["observed_ats"]!="Unknown" else ("pending" if row["observed_ats"]=="Unknown" else "review")
             results.append(row)
