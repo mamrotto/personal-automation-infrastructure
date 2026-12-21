@@ -45,7 +45,7 @@ def build_rows(items: Sequence[Mapping[str, object]], account_relations: Sequenc
         for code, price in normalized:
             rows.append({
                 "JournalName": "Price", "JournalNum": "", "Name": "Price",
-                "Relation": "Price", "AccountCode": "Group", "ItemCode": "Table",
+                "relation": "Price (sales)", "AccountCode": "Group", "ItemCode": "Table",
                 "QuantityAmountFrom": 1, "UnitId": unit_id, "Percent1": 0,
                 "PriceUnit": 1, "Currency": currency, "DeliveryTime": 0,
                 "SearchAgain": "Yes", "Module": 1,
