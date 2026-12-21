@@ -13,7 +13,7 @@ def greenhouse_jobs(board_token: str) -> list[dict]:
     data=_get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board_token,safe='')}/jobs")
     return [{"source":"greenhouse","title":x.get("title"),"company":None,
              "location":(x.get("location") or {}).get("name"),"url":x.get("absolute_url"),
-             "posted_at":None,"discovery_status":"found_unverified"} for x in data.get("jobs",[]) if x.get("isListed",True)]
+             "posted_at":x.get("updated_at"),"discovery_status":"found_unverified"} for x in data.get("jobs",[])]
 
 def lever_jobs(site: str) -> list[dict]:
     data=_get_json(f"https://api.lever.co/v0/postings/{quote(site,safe='')}?mode=json")
@@ -27,10 +27,23 @@ def ashby_jobs(board_name: str) -> list[dict]:
     return [{"source":"ashby","title":x.get("title"),"company":None,
              "location":((x.get("location") or {}).get("name") if isinstance(x.get("location"),dict) else x.get("location")),
              "url":x.get("jobUrl"),"posted_at":x.get("publishedAt"),"discovery_status":"found_unverified"}
-            for x in data.get("jobs",[])]
+            for x in data.get("jobs",[]) if x.get("isListed",True)]
+
+def apply_filters(jobs: list[dict],filters: dict) -> list[dict]:
+    title_terms=[str(x).casefold() for x in filters.get("title_terms",[])]
+    location_terms=[str(x).casefold() for x in filters.get("location_terms",[])]
+    selected=[]
+    for job in jobs:
+        title=(job.get("title") or "").casefold()
+        location=(job.get("location") or "").casefold()
+        if title_terms and not any(term in title for term in title_terms): continue
+        if location_terms and not any(term in location for term in location_terms): continue
+        job=dict(job); job["discovery_status"]="found_unverified"; selected.append(job)
+    return selected
 
 def discover(config_path: str) -> list[dict]:
-    config=json.loads(open(config_path,encoding="utf-8").read()); results=[]
+    with open(config_path,encoding="utf-8") as f: config=json.load(f)
+    results=[]
     for token in config.get("greenhouse_boards",[]): results.extend(greenhouse_jobs(token)); time.sleep(1)
     for site in config.get("lever_sites",[]): results.extend(lever_jobs(site)); time.sleep(1)
     for board in config.get("ashby_boards",[]): results.extend(ashby_jobs(board)); time.sleep(1)

@@ -15,28 +15,31 @@ def download_pdf(url: str,destination: str,max_bytes: int=40_000_000) -> Path:
     if len(data)>max_bytes: raise ValueError("PDF exceeds configured size limit")
     if not data.startswith(b"%PDF-"): raise ValueError("Downloaded content is not a valid PDF header")
     path=Path(destination); path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(data); return path
-def match_brands(text: str,brands: list[str]) -> list[str]:
+def match_brands(text: str,brands: list[str]|dict[str,list[str]]) -> list[str]:
     normalized=re.sub(r"[^\w]+"," ",text.casefold()); found=[]
-    for brand in brands:
-        needle=re.sub(r"[^\w]+"," ",brand.casefold()).strip()
-        if needle and re.search(r"(?<!\w)"+re.escape(needle)+r"(?!\w)",normalized): found.append(brand)
+    entries=brands.items() if isinstance(brands,dict) else ((name,[]) for name in brands)
+    for brand,aliases in entries:
+        terms=[brand]+(aliases or [])
+        for term in terms:
+            needle=re.sub(r"[^\w]+"," ",term.casefold()).strip()
+            if needle and re.search(r"(?<!\w)"+re.escape(needle)+r"(?!\w)",normalized):
+                found.append(brand); break
     return found
-def inventory_and_ocr(pdf_path: str,output_dir: str,lang: str="eng+ara",brands: list[str]|None=None) -> dict:
+def inventory_and_ocr(pdf_path: str,output_dir: str,lang: str="eng+ara",brands: list[str]|dict[str,list[str]]|None=None) -> dict:
     try: import pdfplumber
     except ImportError as e: raise RuntimeError("Install .[ocr]") from e
     try: import pytesseract
     except ImportError as e: raise RuntimeError("Install .[ocr] and system Tesseract") from e
     try: from pdf2image import convert_from_path
     except ImportError as e: raise RuntimeError("Install .[ocr] and Poppler") from e
-    out=Path(output_dir); out.mkdir(parents=True,exist_ok=True); pages=[]
-    for_review=[]
+    out=Path(output_dir); out.mkdir(parents=True,exist_ok=True); pages=[]; for_review=[]
     with pdfplumber.open(pdf_path) as pdf:
         for n,page in enumerate(pdf.pages,1):
             embedded=(page.extract_text() or "").strip()
             image=convert_from_path(pdf_path,dpi=160,first_page=n,last_page=n)[0]
             image_path=out/f"page-{n:03}.png"; image.save(image_path,format="PNG")
             text=pytesseract.image_to_string(image,lang=lang).strip()
-            matches=match_brands(text,brands or [])
+            matches=match_brands(text,brands or {})
             pages.append({"page":n,"width":page.width,"height":page.height,"embedded_text_chars":len(embedded),
               "ocr_text":text,"ocr_brand_matches":matches,"image":str(image_path),
               "visual_review_required":True,"visual_review_status":"PENDING",
