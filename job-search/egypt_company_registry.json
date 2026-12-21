@@ -40,18 +40,18 @@
     "sector": "Manufacturing / Energy / Engineering",
     "careers_url": "https://careers.elsewedyelectric.com/",
     "ats_platform": "Taleo (stated by official careers page)",
-    "ats_entry_url": "",
-    "source": "Official careers page explicitly describes Taleo application process",
-    "confidence": "vendor-confirmed; endpoint pending"
+    "ats_entry_url": "https://aa010.taleo.net/careersection/swd_external/jobsearch.ftl?lang=en&portal=8116760768",
+    "source": "Official careers page Apply now link opens company-specific Taleo Job Search",
+    "confidence": "Taleo endpoint confirmed from official careers page"
   },
   {
     "company": "Juhayna",
     "sector": "FMCG / Food manufacturing",
     "careers_url": "https://www.juhayna.com/careers/",
-    "ats_platform": "Unknown",
-    "ats_entry_url": "",
-    "source": "Official Juhayna careers page",
-    "confidence": "careers-page verified; ATS pending"
+    "ats_platform": "SAP SuccessFactors",
+    "ats_entry_url": "https://jobs.juhayna.com/",
+    "source": "Official careers page links to jobs.juhayna.com; page discloses SAP as service provider and SuccessFactors CDN",
+    "confidence": "SAP SuccessFactors evidence confirmed; live test pending"
   },
   {
     "company": "Orange Egypt",
@@ -75,10 +75,10 @@
     "company": "Unilever Egypt",
     "sector": "FMCG",
     "careers_url": "https://careers.unilever.com/en/Egypt",
-    "ats_platform": "Unknown",
-    "ats_entry_url": "",
-    "source": "Official Unilever Egypt careers page",
-    "confidence": "careers-page verified; ATS pending"
+    "ats_platform": "Workday",
+    "ats_entry_url": "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals",
+    "source": "Official Unilever careers page links to its Workday Talent Community",
+    "confidence": "ATS endpoint confirmed from official careers page"
   },
   {
     "company": "PepsiCo Egypt",
@@ -147,10 +147,10 @@
     "company": "Ezz Steel",
     "sector": "Steel manufacturing",
     "careers_url": "https://www.ezzsteel.com/about-ezz-steel/ezz-steel-people/careers-with-ezz-steel",
-    "ats_platform": "Unknown",
-    "ats_entry_url": "",
-    "source": "Official Ezz Steel careers page",
-    "confidence": "careers-page verified; ATS pending"
+    "ats_platform": "Proprietary EMS recruitment portal",
+    "ats_entry_url": "https://careers.ezzsteel.com/EMSRecruitment/",
+    "source": "Official careers page links current careers to careers.ezzsteel.com",
+    "confidence": "Company-specific recruitment endpoint confirmed; platform vendor unconfirmed"
   },
   {
     "company": "Sakr Group",
