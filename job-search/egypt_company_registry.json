@@ -1,0 +1,146 @@
+[
+  {
+    "company": "EVA Pharma",
+    "sector": "Pharmaceuticals",
+    "careers_url": "https://www.evapharma.com/careers",
+    "ats_platform": "Workable",
+    "ats_entry_url": "https://apply.workable.com/eva-pharma/",
+    "source": "Official careers page and company Workable board",
+    "confidence": "verified"
+  },
+  {
+    "company": "Raya Holding",
+    "sector": "Diversified / FMCG / Retail / Fintech",
+    "careers_url": "https://careers.rayacorp.com/",
+    "ats_platform": "Oracle Recruiting Cloud",
+    "ats_entry_url": "https://fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/RayaCareers/jobs?mode=location",
+    "source": "Official careers site links to Oracle Candidate Experience",
+    "confidence": "verified"
+  },
+  {
+    "company": "Orascom Construction",
+    "sector": "Construction",
+    "careers_url": "https://www.orascom.com/careers/",
+    "ats_platform": "Oracle Recruiting Cloud",
+    "ats_entry_url": "https://fa-esco-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+    "source": "Company-specific Oracle Candidate Experience job board",
+    "confidence": "verified"
+  },
+  {
+    "company": "Mashreq Bank Egypt",
+    "sector": "Banking",
+    "careers_url": "https://careers.mashreq.com/",
+    "ats_platform": "Oracle Recruiting Cloud",
+    "ats_entry_url": "https://hcld.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
+    "source": "Company-specific Oracle Candidate Experience job pages",
+    "confidence": "verified"
+  },
+  {
+    "company": "Elsewedy Electric",
+    "sector": "Manufacturing / Energy / Engineering",
+    "careers_url": "https://careers.elsewedyelectric.com/",
+    "ats_platform": "Taleo (stated by official careers page)",
+    "ats_entry_url": "",
+    "source": "Official careers page explicitly describes Taleo application process",
+    "confidence": "vendor-confirmed; endpoint pending"
+  },
+  {
+    "company": "Juhayna",
+    "sector": "FMCG / Food manufacturing",
+    "careers_url": "https://www.juhayna.com/careers/",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Juhayna careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Orange Egypt",
+    "sector": "Telecommunications",
+    "careers_url": "https://www.orange.eg/en/about/careers",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Orange Egypt careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Vodafone Egypt / VOIS",
+    "sector": "Telecommunications / Business services",
+    "careers_url": "https://careers.vodafone.com/egypt/",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Vodafone Egypt careers page; job search also on jobs.vodafone.com",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Unilever Egypt",
+    "sector": "FMCG",
+    "careers_url": "https://careers.unilever.com/en/Egypt",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Unilever Egypt careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "PepsiCo Egypt",
+    "sector": "FMCG / Food & Beverage",
+    "careers_url": "https://www.pepsicojobs.com/egypt?lang=en-US",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official PepsiCo Egypt job portal",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "CIB Egypt",
+    "sector": "Banking",
+    "careers_url": "https://www.cibeg.com/en/careers",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official CIB careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "QNB ALAHLI",
+    "sector": "Banking",
+    "careers_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/page/en/enalahlicareers.html",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official QNB ALAHLI careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Fawry",
+    "sector": "Fintech / Payments",
+    "careers_url": "https://www.fawry.com/careers/",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Fawry careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Hassan Allam Holding",
+    "sector": "Construction / Engineering / Investment",
+    "careers_url": "https://www.hassanallam.com/careers",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official Hassan Allam careers page",
+    "confidence": "careers-page verified; ATS pending"
+  },
+  {
+    "company": "Amazon Egypt",
+    "sector": "E-commerce / Technology / Logistics",
+    "careers_url": "https://www.amazon.jobs/en/search?country=EGY&loc_query=Egypt",
+    "ats_platform": "Amazon Jobs (proprietary portal)",
+    "ats_entry_url": "",
+    "source": "Official Amazon Jobs Egypt search",
+    "confidence": "careers-page verified; platform identified"
+  },
+  {
+    "company": "GSK Egypt",
+    "sector": "Pharmaceuticals",
+    "careers_url": "https://www.gsk.com/en-gb/locations/egypt",
+    "ats_platform": "Unknown",
+    "ats_entry_url": "",
+    "source": "Official GSK Egypt page directs candidates to careers search",
+    "confidence": "country page verified; ATS pending"
+  }
+]
