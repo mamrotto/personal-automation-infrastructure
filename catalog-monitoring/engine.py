@@ -17,14 +17,17 @@ def download_pdf(url: str,destination: str,max_bytes: int=40_000_000) -> Path:
     path=Path(destination); path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(data); return path
 def inventory_and_ocr(pdf_path: str,output_dir: str,lang: str="eng+ara") -> dict:
     try: import pdfplumber
-    except ImportError as e: raise RuntimeError("Install .[pdf]") from e
+    except ImportError as e: raise RuntimeError("Install .[ocr]") from e
     try: import pytesseract
     except ImportError as e: raise RuntimeError("Install .[ocr] and system Tesseract") from e
+    try: from pdf2image import convert_from_path
+    except ImportError as e: raise RuntimeError("Install .[ocr] and Poppler") from e
     out=Path(output_dir); out.mkdir(parents=True,exist_ok=True); pages=[]
     with pdfplumber.open(pdf_path) as pdf:
         for n,page in enumerate(pdf.pages,1):
-            embedded=(page.extract_text() or "").strip(); image=page.to_image(resolution=160).original
-            image_path=out/f"page-{n:03}.png"; image.save(image_path)
+            embedded=(page.extract_text() or "").strip()
+            image=convert_from_path(pdf_path,dpi=160,first_page=n,last_page=n)[0]
+            image_path=out/f"page-{n:03}.png"; image.save(image_path,format="PNG")
             text=pytesseract.image_to_string(image,lang=lang).strip()
             pages.append({"page":n,"width":page.width,"height":page.height,"embedded_text_chars":len(embedded),
               "ocr_text":text,"image":str(image_path),"visual_review_required":True,

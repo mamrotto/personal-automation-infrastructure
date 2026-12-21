@@ -14,7 +14,7 @@ test = ["pytest>=8,<9", "openpyxl>=3.1,<4"]
 excel = ["pandas>=2.2,<4", "openpyxl>=3.1,<4"]
 browser = ["playwright>=1.50,<2"]
 pdf = ["pdfplumber>=0.11,<1"]
-ocr = ["pdfplumber>=0.11,<1", "pytesseract>=0.3.13,<1"]
+ocr = ["pdfplumber>=0.11,<1", "pytesseract>=0.3.13,<1", "pdf2image>=1.17,<2"]
 data = ["duckdb>=1.1,<2"]
 
 [tool.pytest.ini_options]
