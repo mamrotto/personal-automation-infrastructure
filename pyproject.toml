@@ -18,3 +18,9 @@ data = ["duckdb>=1.1,<2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools]
+# This repository is an automation toolbox, not a Python package namespace.
+# Prevent setuptools from treating docs/templates as importable packages.
+packages = []
+py-modules = []
