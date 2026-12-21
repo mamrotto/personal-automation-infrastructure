@@ -37,3 +37,34 @@ jobs:
           name: external-smoke-evidence
           path: external-smoke-results.json
           if-no-files-found: warn
+
+  real-catalog-ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install Tesseract with Arabic and English language data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng
+      - name: Install PDF and OCR dependencies
+        run: python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1"
+      - name: Download publicly linked Mahmoud ElFar offers magazine PDF
+        run: |
+          curl --fail --location --retry 2 --max-time 90 \
+            "https://cdn2.me-qr.com/pdf/18930593.pdf?time=1709326020" \
+            --output /tmp/mahmoud-elfar-offers.pdf
+          file /tmp/mahmoud-elfar-offers.pdf
+          head -c 5 /tmp/mahmoud-elfar-offers.pdf | grep -q '%PDF-'
+      - name: Inventory every page, OCR, and render page images
+        run: python catalog-monitoring/run_catalog.py "file:///tmp/mahmoud-elfar-offers.pdf" --pdf /tmp/mahmoud-elfar-offers.pdf --output catalog-ocr-output --lang eng+ara
+      - name: Upload OCR report and page images for visual review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mahmoud-elfar-real-catalog-ocr
+          path: catalog-ocr-output/
+          if-no-files-found: warn
