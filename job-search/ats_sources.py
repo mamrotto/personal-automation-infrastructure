@@ -10,7 +10,7 @@ def _get_json(url: str,timeout: int=20):
     with urlopen(req,timeout=timeout) as r: return json.loads(r.read(5_000_000).decode("utf-8"))
 
 def greenhouse_jobs(board_token: str) -> list[dict]:
-    data=_get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board_token,safe='')}/jobs?content=true")
+    data=_get_json(f"https://boards-api.greenhouse.io/v1/boards/{quote(board_token,safe='')}/jobs")
     return [{"source":"greenhouse","title":x.get("title"),"company":None,
              "location":(x.get("location") or {}).get("name"),"url":x.get("absolute_url"),
              "posted_at":None,"discovery_status":"found_unverified"} for x in data.get("jobs",[])]

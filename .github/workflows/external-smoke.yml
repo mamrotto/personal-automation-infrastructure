@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
       - name: Install browser smoke dependency
@@ -38,12 +38,35 @@ jobs:
           path: external-smoke-results.json
           if-no-files-found: warn
 
+  ats-api-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: python -m pip install "playwright>=1.50,<2"
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Query public Greenhouse, Lever and Ashby boards and verify returned job pages
+        working-directory: job-search
+        run: python ats_live_smoke.py
+      - name: Upload ATS integration evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ats-api-live-evidence
+          path: job-search/ats-live-results.json
+          if-no-files-found: warn
+
   real-catalog-ocr:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
       - name: Install Tesseract with Arabic and English language data
@@ -51,13 +74,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng poppler-utils
       - name: Install PDF and OCR dependencies
-        run: python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1"
+        run: python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1" "pdf2image>=1.17,<2"
       - name: Download and OCR the public Mahmoud ElFar offers magazine
         run: |
           python catalog-monitoring/run_catalog.py \
             "https://cdn2.me-qr.com/pdf/18930593.pdf?time=1709326020" \
             --pdf /tmp/mahmoud-elfar-offers.pdf \
-            --output catalog-ocr-output --lang eng+ara
+            --output catalog-ocr-output --lang eng+ara --brands catalog-monitoring/brands.example.json
       - name: Upload OCR report and page images for visual review
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
