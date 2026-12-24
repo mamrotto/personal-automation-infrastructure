@@ -1,0 +1,63 @@
+name: Infrastructure Health & Recovery
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4,16 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: infrastructure-health-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run infrastructure probes
+        id: probe
+        continue-on-error: true
+        run: python infrastructure-health/engine.py --config infrastructure-health/targets.json --output-dir infrastructure-health/output
+      - name: Publish health report to workflow summary
+        if: always()
+        run: |
+          if [ -f infrastructure-health/output/health-report.md ]; then
+            cat infrastructure-health/output/health-report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Health report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload health report and incident log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: infrastructure-health-${{ github.run_id }}
+          path: infrastructure-health/output/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Open or update a deduplicated incident
+        if: always() && steps.probe.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create infra-health --description "Infrastructure health incidents" --color D93F0B 2>/dev/null || true
+          BODY="$(cat infrastructure-health/output/health-report.md 2>/dev/null || echo 'Health probe failed before producing a report.')"
+          ISSUE="$(gh issue list --state open --label infra-health --json number --jq '.[0].number // empty')"
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --body "$BODY"
+          else
+            gh issue create --title "Infrastructure health degradation detected" --label infra-health --body "$BODY"
+          fi
+      - name: Fail job when a critical endpoint is unhealthy
+        if: steps.probe.outcome == 'failure'
+        run: exit 1
