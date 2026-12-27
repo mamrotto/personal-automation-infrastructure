@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-27",
+  "sources": [
+    {
+      "id": "mahmoud-elfar-facebook",
+      "name": "Mahmoud Elfar Market Facebook",
+      "role": "primary-discovery",
+      "type": "web",
+      "url": "https://www.facebook.com/MahmoudElfarMarket",
+      "required": true,
+      "owner_confirmed": true
+    },
+    {
+      "id": "mahmoud-elfar-linktree",
+      "name": "Mahmoud Elfar Market Linktree",
+      "role": "secondary-discovery",
+      "type": "web",
+      "url": "https://linktr.ee/mahmoudelfar",
+      "required": true,
+      "owner_confirmed": true
+    },
+    {
+      "id": "catalog-pdf-meqr-18930593",
+      "name": "Configured sample catalog PDF (CDN)",
+      "role": "sample-document",
+      "type": "pdf",
+      "url": "https://cdn2.me-qr.com/pdf/18930593.pdf?time=1709326020",
+      "required": true,
+      "owner_confirmed": false,
+      "notes": "URL found in external-smoke.yml; not yet confirmed as the exact failing Requests URL."
+    },
+    {
+      "id": "ilofo",
+      "name": "Ilofo catalog source",
+      "role": "unconfirmed",
+      "type": "web",
+      "url": null,
+      "required": false,
+      "owner_confirmed": false,
+      "notes": "Exact URL/path is not present in repository; do not probe guessed URLs."
+    }
+  ]
+}
