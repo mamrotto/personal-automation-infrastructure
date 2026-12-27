@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "catalog": "mahmoud-elfar-real-catalog-ocr",
+  "source_artifact_id": 17779268668,
+  "reviewed_at_utc": "2026-12-27T14:20:03Z",
+  "reviewer": "GPT-6 visual inspection",
+  "reviewed_images": [
+    {
+      "page": 1,
+      "image_sha256": "ac81398a7873b50455c7361d9b830e2e719568f96d25c810e693fc468099e7d4",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 2,
+      "image_sha256": "8590407efcfeaaa29afc7cb93cc7010c258fb107696d061fe46befbd45920022",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 3,
+      "image_sha256": "fb8f8d014e9f920106eac9d7849026bbd9e97c5c3382e87e5292996df56d3922",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 4,
+      "image_sha256": "4967c3e9c9c83fedb21915ec45613ac4588d3300201e2f6c95c91e6741287d4d",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 5,
+      "image_sha256": "c72a9107c72338dbb3d6d0a0a5f9574feb1ecc68f511615ff745987e022bacdc",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 6,
+      "image_sha256": "3d1e5f704dd1012de810e7bb8d014f984a884d30f4af100d8a8471df2b745bdf",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 7,
+      "image_sha256": "fe9d1320d0b157429e42d1b9e8420c8b301499352d3d39f2f29d650bb9f8ed7f",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 8,
+      "image_sha256": "25139161610e28acca0b2829df96f106e7c98f8dabac9b254361f3a7d212ed66",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 9,
+      "image_sha256": "ffb365844b00dddf93f944cd7c46ca521cd60d47fb73cac72b4cad1fbe281abc",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 10,
+      "image_sha256": "ab337800ddb7c3a34b08dad7b86e68c0f37675c162a1685c2ca0d1ee65a0c1f1",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 11,
+      "image_sha256": "d013c3d7abdea8fdb369a20fc4a9cf01568e119c515329ab7a5518e471d0e851",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 12,
+      "image_sha256": "103a700ed373a79ddf0b3d4c0e8d72f9797ac7e9661e7c1b871f91dcdd8949a8",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 13,
+      "image_sha256": "c435d610e5d8574ff2ef84762d335cd082a299a51436fbb1f8351e4142cbbcaf",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 14,
+      "image_sha256": "b209e6d240f615cc4ca02b110167fb8108dc890a5e189441fb79bc3ed966735b",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 15,
+      "image_sha256": "eeff1f82e68776e0ae94bfd811217290ecc18a25d264891bdec4d87b7c41b66b",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 16,
+      "image_sha256": "988aaf8ab1b1f6d9093ff72cceee48f685d7011429c7fd19858dbc560e097e3a",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 17,
+      "image_sha256": "f2cc7cd967aff307585573d6646f89cc0be76261d9e3711fdeb35ad78af83863",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 18,
+      "image_sha256": "79ea1f4f016bb8073c69e463fab8cbb57df08a205e11ab25aa3b33010e5f279f",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 19,
+      "image_sha256": "a403d4163b153cd123731333f73d7241754509f28cca58c31bf9419b8c784601",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 20,
+      "image_sha256": "a6ee4fbf19dc9f42df137fc62c0fb5b1e04f246c1055a53fb080511886344aaa",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 21,
+      "image_sha256": "5998849205787b915d70e515321b332ed15db6c45b7eb3bfbd101b5f7ec26b5a",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 22,
+      "image_sha256": "d873163455e81b23eb61bba1a111d5b9d79f583b453cbfd740a9ae32fe3702ad",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 23,
+      "image_sha256": "bcbd48106dc672d91b1acdd9770ffaac83c15a6af87daae0ed780934b43c0d41",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "match",
+      "visually_confirmed_brands": [
+        "Crown"
+      ],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 24,
+      "image_sha256": "558249145d38218439b3f4f3b0cb93f84e94e4d296cfe233e86689883422f920",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 25,
+      "image_sha256": "ce7fc91faf9ce06d8b68c9fc827950eb0f4a73ec5553a5d3250bc1ec0499c1c6",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 26,
+      "image_sha256": "a1ae5f5981ce4fa387a73545d4e507ebb9e0e13a3e14aca2519b2ab7abea6647",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 27,
+      "image_sha256": "d80a5d8f1b10499b5b72233012f9d8420fbc163904fd9db4aaad6ca0330b3d78",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 28,
+      "image_sha256": "fd34aafdfe1edb75eaa604ceecb256a1bcbbaa436adc3ff8ee402db6e4f11d5f",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 29,
+      "image_sha256": "07cce42b5fac77a90536c75e8e2650b4386c52394753415b6f27a6a4df998148",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 30,
+      "image_sha256": "aaf51ab8f9c6efe730c3082a2014a2cfab5a20640509ebe0611e0d506e0594ed",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 31,
+      "image_sha256": "a6da239807a86e0c32ea9e2f44a3e86f6d77c3c73d8875b7da79aeb012a1aa8e",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 32,
+      "image_sha256": "7e205397dfdd22206f318beae0f6458e44945747cc6ae7e60ae22ecf50c599dc",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 33,
+      "image_sha256": "9f993887ed0410f7c90a306cd77cfa7a72a934de462a1ab93345bd0cc533cfb3",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 34,
+      "image_sha256": "7303fa18dc072b2ab37119fd77992460d18b623c798c5f7825620c8cd99e9e31",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 35,
+      "image_sha256": "25ba7a9636dd0323db23ad7a741d5164529f7c216dd4128ccc06b726268f02e8",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 36,
+      "image_sha256": "b619805aabcfe76a9093a89c4c82f453d29cd1bea2917f26123acd4c0df8bcf5",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "match",
+      "visually_confirmed_brands": [
+        "Glysolid"
+      ],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 37,
+      "image_sha256": "6133c4dc02c8c2e270225e5cd8fe8af7926a8e744dbac68d6a445db11f290dfa",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 38,
+      "image_sha256": "2045b364f26650eacbc7dda5c0826de64280843f253cd1feb51973a8dad9935c",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 39,
+      "image_sha256": "1f9d53cb07634a8b93d6e775f0d2b570cb65719dcb3b859d6b7f6bb3cea14da4",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "match",
+      "visually_confirmed_brands": [
+        "Trio"
+      ],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 40,
+      "image_sha256": "739fa37b14b32e9b66b597a6b018071b78287397592c3d7c7dcb57c68fc4bfcd",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 41,
+      "image_sha256": "87f495da88728f763fe7d072be245ce4801eb8459ece3d6dd37c130dae94eca3",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 42,
+      "image_sha256": "b0209b29bae38e342fda9d712c9073ba4da588defd59d6df0ac9228b24d3ccc2",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 43,
+      "image_sha256": "86f5c735f51c9508e588569696b81d7c4451e4ad4a44eabac321ae38d5499079",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 44,
+      "image_sha256": "244f10f50596795580ddcdad1a77d20e497e1dbe15bdc1650ec209371fcf2de7",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 45,
+      "image_sha256": "7077cf3152f0428f9441c8ee782538147ce6b3bf5e3426a1febe09ae4e10a017",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 46,
+      "image_sha256": "9c650edfedbbc21191c19ada18fddcc0ad4d1cd254e2f77f2d4f31cd9d221847",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 47,
+      "image_sha256": "a1761db86229831911ee11ca824402ec6e04ff3e8eca233671acc1be890b15e0",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 48,
+      "image_sha256": "fa91df5575c8d9ca25c4394d09c21240233ae056ad6898acbf0ba4608171bb04",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 49,
+      "image_sha256": "fdf1fbe4dbd6536efcc7819b88047788001fb3255f9ab3050b401a1033804b3d",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 50,
+      "image_sha256": "6f966ec7be75e7af38b05c7a850d56c45e9ec3c10dbe766f70cac0a8567c2deb",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 51,
+      "image_sha256": "72d261b534e83d7105d5711b9e6e34aa1cc8d9048079c8e0252e12896a413a58",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    },
+    {
+      "page": 52,
+      "image_sha256": "195089a1f147aea909bbfa64260ef900bb5531ddedb20f93aa76e199510d6080",
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-27T14:20:03Z"
+    }
+  ]
+}
