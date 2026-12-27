@@ -1,0 +1,35 @@
+{
+  "catalog_artifact": "mahmoud-elfar-real-catalog-ocr",
+  "original_pdf_sha256": "unavailable_original_pdf_not_in_artifact",
+  "pages_expected": 52,
+  "pages_visually_reviewed": 52,
+  "page_image_sha256_present": 52,
+  "confirmed_matches": [
+    {
+      "page": 23,
+      "brand": "Crown",
+      "evidence": "Crown-branded instant coffee products visible"
+    },
+    {
+      "page": 36,
+      "brand": "Glysolid",
+      "evidence": "Glysolid skin cream tin visible"
+    },
+    {
+      "page": 39,
+      "brand": "Trio",
+      "evidence": "Zeina 3 Trio tissue products visible"
+    }
+  ],
+  "probable_not_counted": [
+    {
+      "page": 36,
+      "brand": "Care & More",
+      "reason": "Logo text partly legible; not enough to confirm exact brand wording."
+    }
+  ],
+  "reviewer": "GPT-6 visual inspection",
+  "reviewed_at_utc": "2026-12-27T14:20:03Z",
+  "scope": "Retrospective visual inspection of all 52 page images from the saved historical Actions artifact; pages 23, 36 and 39 also opened individually at full resolution. This is not evidence of current source availability or a newly issued catalog.",
+  "limitation": "Original PDF bytes were absent from downloaded artifact; PDF SHA-256 cannot be reconstructed. Each page image SHA-256 is recorded in the attached visual-review-manifest.csv."
+}
