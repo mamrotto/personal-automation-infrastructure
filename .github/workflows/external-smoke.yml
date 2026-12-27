@@ -70,6 +70,9 @@ jobs:
             catalog-ocr-output/
           if-no-files-found: warn
           retention-days: 30
+      - name: Apply only byte-identical reviewed page decisions
+        if: always() && hashFiles('catalog-ocr-output/visual-review-manifest.csv') != ''
+        run: python catalog-monitoring/apply_visual_review.py --manifest catalog-ocr-output/visual-review-manifest.csv --reviews catalog-monitoring/reviews/2026-12-27-reviewed-page-image-hashes.json
       - name: Enforce page-by-page visual review acceptance
         if: always() && hashFiles('catalog-ocr-output/audit.json', 'catalog-ocr-output/visual-review-manifest.csv') != ''
         run: python catalog-monitoring/visual_review_gate.py --audit catalog-ocr-output/audit.json --manifest catalog-ocr-output/visual-review-manifest.csv
