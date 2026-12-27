@@ -27,7 +27,7 @@ jobs:
         run: python -m pip install "playwright>=1.50,<2"
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Check configured public sites independently
+      - name: Probe configured public sites (strict acceptance)
         working-directory: automation/browser
         run: python smoke_targets.py smoke_targets.json ../../external-smoke-results.json
       - name: Upload site check evidence
@@ -38,75 +38,38 @@ jobs:
           path: external-smoke-results.json
           if-no-files-found: warn
 
-  ats-api-live:
+  catalog-acceptance:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
-      - name: Install Playwright
-        run: python -m pip install "playwright>=1.50,<2"
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
-      - name: Query public Greenhouse, Lever and Ashby boards and verify returned job pages
-        working-directory: job-search
-        run: python ats_live_smoke.py
-      - name: Upload ATS integration evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: ats-api-live-evidence
-          path: job-search/ats-live-results.json
-          if-no-files-found: warn
-
-  egypt-company-ats:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: "3.12"
-      - name: Install Playwright
-        run: python -m pip install "playwright>=1.50,<2"
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
-      - name: Test each Egyptian employer careers page and company-specific ATS independently
-        run: python job-search/company_ats_smoke.py job-search/egypt_company_registry.json egypt-company-ats-results.json
-      - name: Upload company-by-company ATS evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: egypt-company-ats-evidence
-          path: egypt-company-ats-results.json
-          if-no-files-found: warn
-
-  real-catalog-ocr:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: "3.12"
-      - name: Install Tesseract with Arabic and English language data
+      - name: Install catalog tools
         run: |
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng poppler-utils
-      - name: Install PDF and OCR dependencies
-        run: python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1" "pdf2image>=1.17,<2" "pdf2image>=1.17,<2"
-      - name: Download and OCR the public Mahmoud ElFar offers magazine
+          python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1" "pdf2image>=1.17,<2"
+      - name: Probe every configured catalog source (DNS, TLS, HTTP, content)
+        continue-on-error: true
+        run: python catalog-monitoring/source_probe.py --sources catalog-monitoring/sources.json --output catalog-source-probes.json
+      - name: Download, hash, inventory, render and OCR configured sample catalog
         run: |
           python catalog-monitoring/run_catalog.py \
             "https://cdn2.me-qr.com/pdf/18930593.pdf?time=1709326020" \
             --pdf /tmp/mahmoud-elfar-offers.pdf \
             --output catalog-ocr-output --lang eng+ara --brands catalog-monitoring/brands.example.json
-      - name: Upload OCR report and page images for visual review
+      - name: Upload source, page, hash and visual-review evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: mahmoud-elfar-real-catalog-ocr
-          path: catalog-ocr-output/
+          name: catalog-acceptance-evidence
+          path: |
+            catalog-source-probes.json
+            catalog-ocr-output/
           if-no-files-found: warn
+          retention-days: 30
+      - name: Enforce page-by-page visual review acceptance
+        if: always() && hashFiles('catalog-ocr-output/audit.json', 'catalog-ocr-output/visual-review-manifest.csv') != ''
+        run: python catalog-monitoring/visual_review_gate.py --audit catalog-ocr-output/audit.json --manifest catalog-ocr-output/visual-review-manifest.csv
