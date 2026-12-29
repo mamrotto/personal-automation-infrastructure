@@ -29,7 +29,7 @@ jobs:
       - name: Run tests
         run: |
           python -m pytest -q
-          python -m unittest discover -s catalog-monitoring/tests -p 'test_visual_review_acceptance.py' -v
+          python -m unittest discover -s catalog-monitoring/tests -p 'test_*.py' -v
       - name: Validate repository structure
         run: python scripts/validate_project.py
 
