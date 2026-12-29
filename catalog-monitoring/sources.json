@@ -38,7 +38,27 @@
       "url": "https://eg.ilofo.com/",
       "required": true,
       "owner_confirmed": true,
-      "notes": "Confirmed by project owner in Issue #2 on 2026-12-28; public catalog source. Individual catalog and image URLs must be discovered from the page; no guessed CDN URLs."
+      "notes": "Confirmed public catalog discovery root. Individual catalog page URLs are configured separately in catalogs.json."
+    },
+    {
+      "id": "mahmoud-elfar-catalog-90965",
+      "name": "Mahmoud Elfar Ramadan bag offers catalog 90965",
+      "role": "catalog-page",
+      "type": "catalog_page",
+      "url": "https://eg.ilofo.com/en/mahmoud-elfar/catalogs/90965",
+      "required": true,
+      "owner_confirmed": true,
+      "notes": "Catalog page identified by project owner; expected 7 image pages."
+    },
+    {
+      "id": "ilofo-image-cdn",
+      "name": "Ilofo catalog image CDN",
+      "role": "catalog-page-assets",
+      "type": "image",
+      "url": "https://cdn.ilofo.com/img/480x640/storage/catalogs/img/90965/49d34cccd114f4fb1798156002.jpg",
+      "required": true,
+      "owner_confirmed": true,
+      "notes": "Public page-image URL discovered from the configured catalog page; each image URL is extracted and hashed by ilofo_catalog_ingest.py."
     }
   ]
 }
