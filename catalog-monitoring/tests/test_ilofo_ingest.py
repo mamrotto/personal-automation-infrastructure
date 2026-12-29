@@ -18,7 +18,7 @@ class IlofoIngestTests(unittest.TestCase):
                  "visually_confirmed_brands":[],"reviewer":"reviewer","reviewed_at_utc":"2026-12-29T00:00:00Z"} for n in range(1,8)]}
             config.write_text(json.dumps(cfg))
             html=("<html><body>"+"".join(imgs)+"</body></html>").encode()
-            image=b"\\xff\\xd8\\xff"+b"x"*2048
+            image=b"\xff\xd8\xff"+b"x"*2048
             def fake_fetch(url, **kwargs):
                 if url==cfg["catalog_url"]: return 200,"text/html",url,html
                 return 200,"image/jpeg",url,image
