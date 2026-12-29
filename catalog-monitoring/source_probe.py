@@ -52,7 +52,7 @@ def probe(source: dict, timeout: int = 15) -> dict:
                                   "bytes_sampled":len(body),"sample_sha256":hashlib.sha256(body).hexdigest(),
                                   "pdf_signature_valid":body.startswith(b"%PDF-")}
             elif source.get("type")=="image":
-                valid_image=body.startswith(b"\\xff\\xd8\\xff") or body.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+                valid_image=body.startswith(b"\xff\xd8\xff") or body.startswith(b"\x89PNG\r\n\x1a\n")
                 base["download"]={"status":"ok" if valid_image else "invalid_content",
                                   "bytes_sampled":len(body),"sample_sha256":hashlib.sha256(body).hexdigest(),
                                   "image_signature_valid":valid_image}
