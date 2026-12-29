@@ -52,10 +52,19 @@ def probe(source: dict, timeout: int = 15) -> dict:
                                   "bytes_sampled":len(body),"sample_sha256":hashlib.sha256(body).hexdigest(),
                                   "pdf_signature_valid":body.startswith(b"%PDF-")}
             elif source.get("type")=="image":
-                valid_image=body.startswith(b"\xff\xd8\xff") or body.startswith(b"\x89PNG\r\n\x1a\n")
+                signatures={
+                    "jpeg":body.startswith(b"\xff\xd8\xff"),
+                    "png":body.startswith(b"\x89PNG\r\n\x1a\n"),
+                    "gif":body.startswith((b"GIF87a",b"GIF89a")),
+                    "webp":len(body)>=12 and body[:4]==b"RIFF" and body[8:12]==b"WEBP",
+                    "avif":len(body)>=12 and body[4:8]==b"ftyp" and body[8:12] in (b"avif",b"avis")
+                }
+                image_format=next((k for k,v in signatures.items() if v),None)
+                valid_image=bool(image_format) and r.headers.get("Content-Type","").lower().startswith("image/")
                 base["download"]={"status":"ok" if valid_image else "invalid_content",
                                   "bytes_sampled":len(body),"sample_sha256":hashlib.sha256(body).hexdigest(),
-                                  "image_signature_valid":valid_image}
+                                  "image_signature_valid":valid_image,"image_format":image_format,
+                                  "content_type":r.headers.get("Content-Type")}
     except HTTPError as e:
         base["http"]={"status":"failed","status_code":e.code,"reason":str(e.reason)}
     except Exception as e:
