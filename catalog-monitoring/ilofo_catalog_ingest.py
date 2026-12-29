@@ -1,6 +1,6 @@
 """Fetch every image page from a configured public Ilofo catalog and hash it."""
 from __future__ import annotations
-import argparse, hashlib, json, re, socket, ssl, time
+import argparse, hashlib, json, re, time
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -37,14 +37,26 @@ def ingest(config_path, output_dir):
     page_url=cfg["catalog_url"]; status,ctype,final,html=fetch(page_url)
     if not (200<=status<300) or "html" not in ctype.lower(): raise RuntimeError(f"catalog page invalid: HTTP {status} {ctype}")
     parser=Images(); parser.feed(html.decode("utf-8","replace"))
-    candidates=[]
-    for raw in parser.urls:
-        u=urljoin(final,raw)
-        if re.search(r"/storage/catalogs/img/"+re.escape(str(cfg["catalog_id"].split("-")[-1]))+r"/[^/?]+\.(?:jpg|jpeg|png|webp)(?:\?|$)",u,re.I):
-            if u not in candidates: candidates.append(u)
     expected=int(cfg["expected_pages"])
+    pattern=r"/storage/catalogs/img/"+re.escape(str(cfg["catalog_id"].split("-")[-1]))+r"/[^/?]+\.(?:jpg|jpeg|png|webp)(?:\?|$)"
+    def collect(raw_urls):
+        found=[]
+        for raw in raw_urls:
+            u=urljoin(final,raw)
+            if re.search(pattern,u,re.I) and u not in found: found.append(u)
+        return found
+    # The page contains responsive thumbnails as well as gallery links.
+    # Prefer direct (non-resized) gallery anchors; otherwise select the expected
+    # count from image tags. Never silently truncate a larger candidate set.
+    anchor_candidates=collect(parser.anchor_urls)
+    full_size=[u for u in anchor_candidates if "/img/480x640/" not in urlparse(u).path]
+    candidates=full_size if len(full_size)==expected else anchor_candidates
     if len(candidates)!=expected:
-        raise RuntimeError(f"expected {expected} unique catalog page images, discovered {len(candidates)}")
+        image_candidates=collect(parser.img_urls)
+        image_full=[u for u in image_candidates if "/img/480x640/" not in urlparse(u).path]
+        candidates=image_full if len(image_full)==expected else image_candidates
+    if len(candidates)!=expected:
+        raise RuntimeError(f"expected {expected} page images; gallery anchors={len(anchor_candidates)}, image tags={len(collect(parser.img_urls))}, selected={len(candidates)}")
     out=Path(output_dir); out.mkdir(parents=True,exist_ok=True)
     reviews={int(x["page"]):x for x in cfg["visual_reviews"]}
     if set(reviews)!=set(range(1,expected+1)): raise RuntimeError("visual review decisions do not cover exact expected page range")
