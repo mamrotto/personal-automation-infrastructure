@@ -9,14 +9,14 @@ from urllib.request import Request, urlopen
 
 class Images(HTMLParser):
     def __init__(self):
-        super().__init__(); self.urls=[]
+        super().__init__(); self.anchor_urls=[]; self.img_urls=[]
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if tag.lower()=="img":
             for k in ("src","data-src","data-original"):
-                if a.get(k): self.urls.append(a[k])
+                if a.get(k): self.img_urls.append(a[k])
         if tag.lower()=="a" and a.get("href","").lower().endswith((".jpg",".jpeg",".png",".webp")):
-            self.urls.append(a["href"])
+            self.anchor_urls.append(a["href"])
 
 def fetch(url, timeout=25, attempts=3):
     last=None
