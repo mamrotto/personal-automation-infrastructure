@@ -328,7 +328,8 @@
       "visual_review_status": "REVIEWED",
       "visual_verdict": "match",
       "visually_confirmed_brands": [
-        "Glysolid"
+        "Glysolid",
+        "Care & More"
       ],
       "reviewer": "GPT-6 visual inspection",
       "reviewed_at_utc": "2026-12-27T14:20:03Z"
