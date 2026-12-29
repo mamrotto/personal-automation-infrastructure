@@ -53,6 +53,8 @@ jobs:
           python -m pip install "pdfplumber>=0.11,<1" "pytesseract>=0.3.13,<1" "pdf2image>=1.17,<2"
       - name: Probe every configured catalog source (DNS, TLS, HTTP, content)
         run: python catalog-monitoring/source_probe.py --sources catalog-monitoring/sources.json --output catalog-source-probes.json
+      - name: Download Ilofo catalog 90965 pages, hash and enforce page-level review
+        run: python catalog-monitoring/ilofo_catalog_ingest.py --config catalog-monitoring/catalogs.json --output ilofo-catalog-90965
       - name: Download, hash, inventory, render and OCR configured sample catalog
         run: |
           python catalog-monitoring/run_catalog.py \
@@ -72,6 +74,7 @@ jobs:
           name: catalog-acceptance-evidence
           path: |
             catalog-source-probes.json
+            ilofo-catalog-90965/
             catalog-ocr-output/
           if-no-files-found: warn
           retention-days: 30
