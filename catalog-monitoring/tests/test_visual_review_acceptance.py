@@ -1,7 +1,8 @@
-import csv, json, tempfile, unittest
+import csv, json, tempfile, unittest, sys
 from pathlib import Path
-from catalog_monitoring.apply_visual_review import apply
-from catalog_monitoring.visual_review_gate import validate
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from apply_visual_review import apply
+from visual_review_gate import validate
 
 class VisualReviewAcceptanceTests(unittest.TestCase):
     def setUp(self):
