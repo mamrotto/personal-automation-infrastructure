@@ -14,7 +14,11 @@ def apply(manifest_path: str, review_path: str, audit_path: str) -> tuple[int, i
             raise ValueError(f"Duplicate review decision for page {page}")
         by_page[page] = item
     with manifest.open(encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f); fields = reader.fieldnames; rows = list(reader)
+        reader = csv.DictReader(f); fields = list(reader.fieldnames or []); rows = list(reader)
+    for required_field in ("visual_review_status", "visual_verdict", "visually_confirmed_brands", "reviewer", "reviewed_at_utc", "notes"):
+        if required_field not in fields: fields.append(required_field)
+    for row in rows:
+        for field in fields: row.setdefault(field, "")
     if not fields or "page" not in fields or "image_sha256" not in fields:
         raise ValueError("Manifest missing page/image_sha256 columns")
     audit_pages = {int(p["page"]): p for p in audit.get("pages", [])}
