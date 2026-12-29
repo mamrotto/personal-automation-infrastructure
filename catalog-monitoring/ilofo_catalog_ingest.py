@@ -38,7 +38,7 @@ def ingest(config_path, output_dir):
     parser=Images(); parser.feed(html.decode("utf-8","replace"))
     expected=int(cfg["expected_pages"]); page_urls={}
     for item in parser.entries:
-        match=re.search(r"\\bPage\\s+(\\d+)\\b",item["alt"],re.I)
+        match=re.search(r"\bPage\s+(\d+)\b",item["alt"],re.I)
         if not match: continue
         page=int(match.group(1))
         if not 1<=page<=expected: continue
@@ -46,7 +46,7 @@ def ingest(config_path, output_dir):
         # Prefer the canonical unresized path; the 480x640 URL supplies the
         # same filename and is used only to derive the documented original URL.
         path=urlparse(url).path
-        path=re.sub(r"/img/\\d+x\\d+(/storage/catalogs/img/)",r"\\1",path)
+        path=re.sub(r"/img/\d+x\d+(/storage/catalogs/img/)",r"\1",path)
         canonical=urlparse(url)._replace(path=path,query="",fragment="").geturl()
         current=page_urls.get(page)
         if current is None or "/img/" in urlparse(current).path:
@@ -60,7 +60,7 @@ def ingest(config_path, output_dir):
     for page in range(1,expected+1):
         url=page_urls[page]
         code,mime,asset_url,data=fetch(url)
-        valid=data.startswith(b"\\xff\\xd8\\xff") or data.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+        valid=data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG\r\n\x1a\n")
         if not (200<=code<300) or not valid or len(data)<1024:
             raise RuntimeError(f"page {page}: original image failed validation: HTTP={code}, content_type={mime}, valid_image={valid}, bytes={len(data)}")
         digest=hashlib.sha256(data).hexdigest()
@@ -79,7 +79,7 @@ def ingest(config_path, output_dir):
       "visually_reviewed_pages":sum(x["visual_review_status"]=="REVIEWED" for x in records),
       "acceptance":"PASS" if len(records)==expected and all(x["visual_review_status"]=="REVIEWED" and x["visual_verdict"]!="unclear" for x in records) else "FAIL",
       "checked_at_utc":datetime.now(timezone.utc).isoformat(),"pages":records}
-    (out/"manifest.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (out/"manifest.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:result[k] for k in ("catalog_id","expected_pages","discovered_pages","downloaded_pages","visually_reviewed_pages","acceptance")}))
     if result["acceptance"]!="PASS": raise SystemExit(1)
 
