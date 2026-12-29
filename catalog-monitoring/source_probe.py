@@ -35,16 +35,27 @@ def probe(source: dict, timeout: int = 15) -> dict:
         base["tls"]={"status":"failed","error":f"{type(e).__name__}: {e}"}
         base["overall"]="tls_failed"; return base
     try:
-        req=Request(url,headers={"User-Agent":"CatalogMonitoringHealthCheck/1.0","Range":"bytes=0-1048575"})
+        headers={"User-Agent":"CatalogMonitoringHealthCheck/1.0"}
+        if source.get("type") in ("pdf","image"): headers["Range"]="bytes=0-1048575"
+        req=Request(url,headers=headers)
         with urlopen(req,timeout=timeout) as r:
-            body=r.read(1048576)
+            body=r.read(10_000_001)
+            declared=r.headers.get("Content-Length")
+            complete=(len(body)<=10_000_000 and (declared is None or int(declared)==len(body)) and r.status!=206)
             base["http"]={"status":"ok" if 200<=r.status<400 else "failed","status_code":r.status,
-                          "content_type":r.headers.get("Content-Type"),"content_length":r.headers.get("Content-Length"),
-                          "final_url":r.geturl()}
+                          "content_type":r.headers.get("Content-Type"),"content_length":declared,
+                          "final_url":r.geturl(),"response_bytes_sampled":len(body),
+                          "response_sha256":hashlib.sha256(body).hexdigest(),
+                          "response_hash_complete":complete}
             if source.get("type")=="pdf":
                 base["download"]={"status":"ok" if body.startswith(b"%PDF-") else "invalid_content",
                                   "bytes_sampled":len(body),"sample_sha256":hashlib.sha256(body).hexdigest(),
                                   "pdf_signature_valid":body.startswith(b"%PDF-")}
+            elif source.get("type")=="image":
+                valid_image=body.startswith(b"\\xff\\xd8\\xff") or body.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+                base["download"]={"status":"ok" if valid_image else "invalid_content",
+                                  "bytes_sampled":len(body),"sample_sha256":hashlib.sha256(body).hexdigest(),
+                                  "image_signature_valid":valid_image}
     except HTTPError as e:
         base["http"]={"status":"failed","status_code":e.code,"reason":str(e.reason)}
     except Exception as e:
