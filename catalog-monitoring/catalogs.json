@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "catalog_id": "mahmoud-elfar-90965",
+  "title": "Mahmoud Elfar offers – Ramadan bag offers",
+  "catalog_url": "https://eg.ilofo.com/en/mahmoud-elfar/catalogs/90965",
+  "valid_from": "2026-12-25",
+  "valid_to": "2026-12-31",
+  "expected_pages": 7,
+  "visual_reviews": [
+    {
+      "page": 1,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    },
+    {
+      "page": 2,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    },
+    {
+      "page": 3,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    },
+    {
+      "page": 4,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    },
+    {
+      "page": 5,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    },
+    {
+      "page": 6,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    },
+    {
+      "page": 7,
+      "visual_review_status": "REVIEWED",
+      "visual_verdict": "no_match",
+      "visually_confirmed_brands": [],
+      "reviewer": "GPT-6 visual inspection",
+      "reviewed_at_utc": "2026-12-29T12:45:00Z",
+      "notes": "Page image opened and visually inspected; no target brand/product match observed."
+    }
+  ]
+}
