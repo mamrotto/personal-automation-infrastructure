@@ -59,7 +59,13 @@ jobs:
             "https://cdn2.me-qr.com/pdf/18930593.pdf?time=1709326020" \
             --pdf /tmp/mahmoud-elfar-offers.pdf \
             --output catalog-ocr-output --lang eng+ara --brands catalog-monitoring/brands.example.json
-      - name: Upload source, page, hash and visual-review evidence
+      - name: Apply only byte-identical reviewed page decisions
+        if: always() && hashFiles('catalog-ocr-output/visual-review-manifest.csv') != ''
+        run: python catalog-monitoring/apply_visual_review.py --manifest catalog-ocr-output/visual-review-manifest.csv --audit catalog-ocr-output/audit.json --reviews catalog-monitoring/reviews/2026-12-27-reviewed-page-image-hashes.json
+      - name: Enforce page-by-page visual review acceptance
+        if: success() && hashFiles('catalog-ocr-output/audit.json', 'catalog-ocr-output/visual-review-manifest.csv') != ''
+        run: python catalog-monitoring/visual_review_gate.py --audit catalog-ocr-output/audit.json --manifest catalog-ocr-output/visual-review-manifest.csv
+      - name: Upload final source, page, hash and visual-review evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -69,9 +75,3 @@ jobs:
             catalog-ocr-output/
           if-no-files-found: warn
           retention-days: 30
-      - name: Apply only byte-identical reviewed page decisions
-        if: always() && hashFiles('catalog-ocr-output/visual-review-manifest.csv') != ''
-        run: python catalog-monitoring/apply_visual_review.py --manifest catalog-ocr-output/visual-review-manifest.csv --reviews catalog-monitoring/reviews/2026-12-27-reviewed-page-image-hashes.json
-      - name: Enforce page-by-page visual review acceptance
-        if: always() && hashFiles('catalog-ocr-output/audit.json', 'catalog-ocr-output/visual-review-manifest.csv') != ''
-        run: python catalog-monitoring/visual_review_gate.py --audit catalog-ocr-output/audit.json --manifest catalog-ocr-output/visual-review-manifest.csv
