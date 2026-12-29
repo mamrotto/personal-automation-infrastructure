@@ -36,7 +36,7 @@ def probe(source: dict, timeout: int = 15) -> dict:
         base["overall"]="tls_failed"; return base
     try:
         headers={"User-Agent":"CatalogMonitoringHealthCheck/1.0"}
-        if source.get("type") in ("pdf","image"): headers["Range"]="bytes=0-1048575"
+        if source.get("type")=="pdf": headers["Range"]="bytes=0-1048575"
         req=Request(url,headers=headers)
         with urlopen(req,timeout=timeout) as r:
             body=r.read(10_000_001)
@@ -77,7 +77,7 @@ def main():
     cfg=json.loads(Path(a.sources).read_text(encoding="utf-8")); results=[probe(s) for s in cfg["sources"]]
     out={"checked_at":datetime.now(timezone.utc).isoformat(),"results":results}
     Path(a.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    for r in results: print(f'{r["id"]}: {r["overall"]} DNS={r["dns"]["status"]} TLS={r["tls"]["status"]} HTTP={r["http"]["status"]}')
+    for r in results: print(json.dumps(r,ensure_ascii=False))
     required=[r for r in results if r["required"]]
     raise SystemExit(1 if any(r["overall"]!="healthy" for r in required) else 0)
 if __name__=="__main__": main()
