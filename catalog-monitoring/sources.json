@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-27",
+  "updated_utc": "2026-12-29",
   "sources": [
     {
       "id": "mahmoud-elfar-facebook",
@@ -33,12 +33,12 @@
     {
       "id": "ilofo",
       "name": "Ilofo catalog source",
-      "role": "unconfirmed",
+      "role": "primary-catalog-discovery",
       "type": "web",
-      "url": null,
-      "required": false,
-      "owner_confirmed": false,
-      "notes": "Exact URL/path is not present in repository; do not probe guessed URLs."
+      "url": "https://eg.ilofo.com/",
+      "required": true,
+      "owner_confirmed": true,
+      "notes": "Confirmed by project owner in Issue #2 on 2026-12-28; public catalog source. Individual catalog and image URLs must be discovered from the page; no guessed CDN URLs."
     }
   ]
 }
